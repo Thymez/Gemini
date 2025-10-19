@@ -1,0 +1,153 @@
+:root{
+  /* ===== Mystic Aurora Design System ===== */
+  /* Core palette (light) */
+  --bg:#0e1220;            /* deep space */
+  --panel:#11172a;
+  --muted:#9aa7c1;
+  --text:#edf1f7;
+  --border:#1b2a44;
+  --bubble:#0f1526;
+
+  /* Accents */
+  --amethyst:#8b5cf6;
+  --lotus:#f6c453;
+  --teal:#2dd4bf;
+  --rose:#fb7185;
+
+  --accent: var(--amethyst);
+  --accent-2: var(--teal);
+
+  /* FX */
+  --shadow: 0 20px 50px rgba(0,0,0,.45);
+  --ring: 0 0 0 4px color-mix(in oklab, var(--accent) 18%, transparent);
+}
+
+/* Light theme */
+:root[data-theme="light"]{
+  --bg:#f6f7fb;
+  --panel:#ffffff;
+  --muted:#5a6573;
+  --text:#0f1720;
+  --border:#e6e9f2;
+  --bubble:#ffffff;
+  --shadow: 0 18px 40px rgba(16,24,40,.08);
+}
+
+/* ===== Base ===== */
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0; color:var(--text); background: radial-gradient(60% 40% at 10% -10%, rgba(139,92,246,.25), transparent 60%),
+                           radial-gradient(50% 35% at 90% 0%, rgba(45,212,191,.22), transparent 60%),
+                           radial-gradient(45% 35% at 50% 100%, rgba(246,196,83,.12), transparent 60%),
+                           var(--bg);
+  font:16px/1.6 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+}
+
+/* Star dust overlay */
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none;
+  background:
+    radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,.25), transparent 60%),
+    radial-gradient(1.5px 1.5px at 70% 20%, rgba(255,255,255,.15), transparent 60%),
+    radial-gradient(1.2px 1.2px at 40% 80%, rgba(255,255,255,.18), transparent 60%);
+  opacity:.6;
+}
+
+.container{max-width:960px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:0 16px 24px}
+
+/* ===== Header ===== */
+.header{
+  position:sticky; top:12px; z-index:20; display:flex; align-items:center; gap:12px;
+  padding:10px 12px; border-radius:14px;
+  background: color-mix(in oklab, var(--bg) 75%, transparent);
+  border:1px solid var(--border);
+  backdrop-filter: saturate(1.2) blur(10px);
+  box-shadow: var(--shadow);
+}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:28px;height:28px}
+.title{margin:0;font-weight:800;font-size:18px;letter-spacing:.2px}
+.sub{margin:0;color:var(--muted);font-size:12px}
+.spacer{flex:1}
+.theme-toggle{background:transparent;border:1px solid var(--border);padding:8px 10px;border-radius:12px;cursor:pointer;color:var(--text)}
+
+/* ===== Surfaces ===== */
+.main{flex:1;display:flex;flex-direction:column;gap:16px;padding-top:16px}
+.panel{
+  background: linear-gradient(180deg, color-mix(in oklab, var(--panel) 92%, transparent), var(--panel));
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px;
+  box-shadow: var(--shadow);
+}
+.section-title{font-weight:800;margin:0 0 10px 0; font-size:20px}
+
+/* ===== Forms ===== */
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.col{flex:1;min-width:240px}
+label{display:block;font-size:12px;color:var(--muted);margin:6px 0}
+input,select,button,textarea{
+  width:100%; border-radius:12px; border:1px solid var(--border);
+  background: var(--bubble); color: var(--text); padding:12px 14px; outline:none;
+  transition: border .15s ease, background .15s ease, box-shadow .15s ease, transform .04s ease;
+}
+input:focus,select:focus,textarea:focus{ border-color: color-mix(in oklab, var(--accent) 60%, var(--border)); box-shadow: var(--ring); }
+
+/* Primary button */
+button.primary{
+  background: linear-gradient(135deg, var(--accent), color-mix(in oklab, var(--accent-2) 55%, var(--accent)));
+  border:none;color:white;font-weight:800;letter-spacing:.2px;cursor:pointer;
+}
+button.primary:hover{ filter:brightness(1.05) }
+button.primary:active{ transform: translateY(1px) }
+
+/* Secondary */
+button.secondary{ background: transparent; border:1px solid var(--border) }
+button.secondary:hover{ background: color-mix(in oklab, var(--bubble) 60%, transparent) }
+
+/* Chips (segments) */
+.segment{display:flex;gap:8px;flex-wrap:wrap}
+.segment button{
+  padding:10px 12px; border-radius:12px; border:1px solid var(--border);
+  background: var(--bubble); cursor:pointer; color:var(--text);
+}
+.segment button.active{
+  color:white; border-color:transparent;
+  background: linear-gradient(135deg, var(--accent), color-mix(in oklab, var(--accent-2) 55%, var(--accent)));
+  box-shadow: 0 6px 16px color-mix(in oklab, var(--accent) 20%, transparent);
+}
+
+/* ===== Chat ===== */
+.chat{flex:1;display:flex;flex-direction:column;gap:12px}
+.messages{flex:1;overflow:auto;padding:0 4px;scroll-behavior:smooth}
+.msg{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+.avatar{
+  width:34px;height:34px;border-radius:50%;
+  background: radial-gradient(120% 120% at 0% 0%, var(--accent), var(--accent-2));
+  display:flex;align-items:center;justify-content:center;color:white;font-weight:800;
+  box-shadow: 0 10px 24px color-mix(in oklab, var(--accent) 25%, transparent);
+}
+.avatar.user{ background: linear-gradient(135deg,#64748b,#475569) }
+.bubble{
+  background: var(--bubble); border:1px solid var(--border); border-radius:16px;
+  padding:12px 14px; max-width:82%; box-shadow: var(--shadow);
+}
+.msg.user .bubble{ background: linear-gradient(180deg, var(--bubble), rgba(255,255,255,.02)) }
+.msg.assistant .bubble{ background: linear-gradient(180deg, var(--bubble), rgba(255,255,255,.01)) }
+.meta{font-size:11px;color:var(--muted);margin-top:6px}
+
+.controls{position:sticky;bottom:0;background:transparent;padding:12px 0;border-top:1px dashed var(--border);display:flex;gap:8px}
+.input{flex:1}
+.small{font-size:12px;color:var(--muted)}
+.footer{padding:14px 8px;color:var(--muted);font-size:12px;text-align:center}
+
+/* Spinner */
+.spinner{width:18px;height:18px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Markdown */
+.bubble h1,.bubble h2,.bubble h3{margin:.2rem 0 .4rem 0}
+.bubble ul{padding-left:1.2rem;margin:.3rem 0}
+.bubble li{margin:.15rem 0}
+.bubble p{margin:.4rem 0}
